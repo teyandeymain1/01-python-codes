@@ -24,10 +24,6 @@
                 "ms-python.debugpy",
                 // Support extension
                 // Verified ownership
-                // Support coding by AI
-                "visualstudioexptteam.vscodeintellicode",
-                "visualstudioexptteam.intellicode-api-usage-examples",
-                "github.copilot",
                 // Code arrangement
                 "oderwat.indent-rainbow",
                 "streetsidesoftware.code-spell-checker",
