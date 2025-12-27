@@ -1,41 +1,33 @@
+//参照1: https://code.visualstudio.com/docs/devcontainers/create-dev-container
+//参照2: https://containers.dev/implementors/json_reference/
+//参照3: https://github.com/devcontainers/templates
+
 {
-	"name": "Python",
-	"build": {
-		"dockerfile": "Dockerfile",
-		"context": ".."
-	},
-    // -----------------------------------------------上記は変更しないでください----------------------------------------------
+  "name": "Python(ここは言語に合わせて大文字小文字を使い分ける。例: Python, LaTeX)",
 
+  "build": { "dockerfile": "Dockerfile" },
 
-    // ----------------------------------------------ここは環境によって変更して----------------------------------------------
-    //"workspaceMount": "source=c:/Users/teyan/Desktop/Programming/Codes/01-python-codes,target=/home/python_with_docker,type=bind,consistency=cached", // for Windows
-    "workspaceMount": "source=/home/yuta/programming/sunagawa_private/01-python-codes,target=/home/python_with_docker,type=bind,consistency=cached", // for Linux 2
-    // ------------------------------------------------上記は環境によって変更して----------------------------------------------
+  "workspaceMount": "source=c:/Users/teyan/Desktop/programming/01-python-codes,target=/home/python_with_docker,type=bind,consistency=cached", // for Windows
+  //"workspaceMount": "source=/home/yuta/programming/sunagawa_private/01-python-codes,target=/home/python_with_docker,type=bind,consistency=cached", // for Linux 2
 
-    
-    // ----------------------------------------------以下は変更しないでください----------------------------------------------
-    "workspaceFolder": "/home/python_with_docker",
-    "customizations": {
-        "settings": {"files.autosave"},
-        "vscode": {
-            "extensions": [
-                // Python extension
-                "ms-python.python",
-                "ms-python.debugpy",
-                // Support extension
-                // Verified ownership
-                // Code arrangement
-                "oderwat.indent-rainbow",
-                "streetsidesoftware.code-spell-checker",
-                "esbenp.prettier-vscode",
-                // Git
-                "github.vscode-pull-request-github",
-                // Not verified ownership
-                // Git
-                "mhutchie.git-graph"
-            ]
-        }
-    },
-    //
-    "shutdownAction": "stopContainer"
+  "workspaceFolder": "/home/python_with_docker",
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "files.autoSave": "afterDelay",
+        "files.autoSaveDelay": 1000,
+        "editor.tabSize": 2
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.debugpy",
+        "oderwat.indent-rainbow",
+        "streetsidesoftware.code-spell-checker"
+      ]
+    }
+  },
+
+  "forwardPorts": [3000],
+  "shutdownAction": "stopContainer"
 }
