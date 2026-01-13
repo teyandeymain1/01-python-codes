@@ -1,17 +1,12 @@
-//参照1: https://code.visualstudio.com/docs/devcontainers/create-dev-container
-//参照2: https://containers.dev/implementors/json_reference/
-//参照3: https://github.com/devcontainers/templates
-
 {
-  "name": "Python(ここは言語に合わせて大文字小文字を使い分ける。例: Python, LaTeX)",
-
-  "build": { "dockerfile": "Dockerfile" },
-
-  "workspaceMount": "source=c:/Users/teyan/Desktop/programming/01-python-codes,target=/home/python_with_docker,type=bind,consistency=cached", // for Windows
-  //"workspaceMount": "source=/home/yuta/programming/sunagawa_private/01-python-codes,target=/home/python_with_docker,type=bind,consistency=cached", // for Linux 2
-
+  "name": "python",
+  "build": {
+    "dockerfile": "./Dockerfile",
+    "context": "."
+  },
+  "workspaceMount": "source=c:/Users/teyan/Desktop/programming/01-python-codes,target=/home/python_with_docker,type=bind,consistency=cached", // for PCUnit1
+  //"workspaceMount": "source=/home/yuta/programming/sunagawa_private/01-python-codes,target=/home/python_with_docker,type=bind,consistency=cached", // for lab pc
   "workspaceFolder": "/home/python_with_docker",
-
   "customizations": {
     "vscode": {
       "settings": {
@@ -27,7 +22,5 @@
       ]
     }
   },
-
-  "forwardPorts": [3000],
   "shutdownAction": "stopContainer"
 }
