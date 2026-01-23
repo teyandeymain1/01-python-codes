@@ -9,6 +9,7 @@ RUN apt-get update \
     && apt-get install -y git \
     && groupadd -r $USERNAME \
     && useradd -r -m -g $USERNAME $USERNAME \
+    && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
 USER $USERNAME
