@@ -1,11 +1,10 @@
-# 下記はpythonのバージョンが変わるごとに変更して
+# # check and use latest python
 FROM python:3.13-slim-bookworm
 
-# 下記は変更禁止
-# setup non-root user
+# do not edit below
 ARG USERNAME=python_with_docker
 
-# install git and create user and group
+# install git and set user and group
 RUN apt-get update \
     && apt-get install -y git \
     && groupadd -r $USERNAME \
