@@ -12,7 +12,9 @@
       "settings": {
         "files.autoSave": "afterDelay",
         "files.autoSaveDelay": 1000,
-        "editor.tabSize": 2
+        "editor.tabSize": 2,
+        "workbench.panel.defaultLocation": "right",
+        "chat.disableAIFeatures": true
       },
       "extensions": [
         "ms-python.python",
