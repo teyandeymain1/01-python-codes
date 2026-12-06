@@ -1,14 +1,14 @@
 # ----------------------------------------------------------------
-def dfs(matrix,start_x,start_y,goal_x,goal_y,max_x,max_y) -> int: 
+def bfs(matrix,start_x,start_y,goal_x,goal_y,max_x,max_y) -> int: 
 
   # ------
-  hardness = matrix[start_y][start_x]
+  hoge = 0
   # ------
 
   directions = ((0,1),(0,-1),(1,0),(-1,0))
   que = [(start_x,start_y)]
   checkpoints = [[-1]*max_x for _ in range(max_y)]
-  checkpoints[start_y][start_y] = 1
+  checkpoints[start_y][start_y] = 0
   
   # -----
   values :list = []
@@ -25,7 +25,7 @@ def dfs(matrix,start_x,start_y,goal_x,goal_y,max_x,max_y) -> int:
     for dx,dy in directions:
       x_dx = x + dx
       y_dy = y + dy
-      if 0 <= y_dy <= max_y - 1 and 0 <= x_dx <= max_x - 1:
+      if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
         if checkpoints[y_dy][x_dx] == -1:
           
           #print("(y_dy,x_dx)",(y_dy,x_dx))
@@ -42,16 +42,23 @@ def dfs(matrix,start_x,start_y,goal_x,goal_y,max_x,max_y) -> int:
         continue
 
   #print("checkpoints",checkpoints)
-
+  
   return checkpoints[goal_y][goal_x]
 
 #-------------------------------------------------------
 def solver(matrix,checkpoints,x,y,x_dx,y_dy,values :list) -> tuple:
   pass
 
-#-------------------------------------------------------
-N = int(input())
 
-A = list(list(map(int,input().split())) for i in range(N))
+#------------------------------------------------------- 
+R,C = map(int, input().split())
 
-answer = dfs(A,0,0,N-1,N-1,N,N)
+sy,sx = map(int, input().split())
+
+gy,gx = map(int, input().split())
+
+A = list(list(input().strip()) for i in range(R))
+
+answer = bfs(A,sx-1,sy-1,gx-1,gy-1,C,R)
+
+print(answer)
