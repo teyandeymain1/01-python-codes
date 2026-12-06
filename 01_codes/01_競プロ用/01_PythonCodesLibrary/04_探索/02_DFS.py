@@ -40,7 +40,9 @@ def dfs(matrix,start_x,start_y,goal_x,goal_y,max_x,max_y) -> int:
           continue
       else:
         continue
-  
+
+  #print("checkpoints",checkpoints)
+
   return checkpoints[goal_y][goal_x]
 
 #-------------------------------------------------------
