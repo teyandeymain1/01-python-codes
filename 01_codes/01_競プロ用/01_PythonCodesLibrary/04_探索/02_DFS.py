@@ -13,7 +13,6 @@ def dfs(matrix,start_x,start_y,goal_x,goal_y,max_x,max_y) -> int:
   # -----
   values :list = []
 
-
   while len(que) > 0:
 
     #print(que)
@@ -48,6 +47,7 @@ def dfs(matrix,start_x,start_y,goal_x,goal_y,max_x,max_y) -> int:
 def solver(matrix,checkpoints,x,y,x_dx,y_dy,values :list) -> tuple:
   pass
 
+#-------------------------------------------------------
 N = int(input())
 
 A = list(list(map(int,input().split())) for i in range(N))
