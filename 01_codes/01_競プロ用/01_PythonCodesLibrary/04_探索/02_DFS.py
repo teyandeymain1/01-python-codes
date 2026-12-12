@@ -1,52 +1,42 @@
 # ----------------------------------------------------------------
-def bfs(matrix,start_x,start_y,goal_x,goal_y,max_x,max_y) -> int: 
+def dfs(matrix: list,
+        start_x: int,
+        start_y: int,
+        goal_x: int,
+        goal_y: int,
+        max_x: int,
+        max_y: int,
+        solver) -> int:
 
-  # ------
-  hoge = 0
-  # ------
-
-  directions = ((0,1),(0,-1),(1,0),(-1,0))
-  que = [(start_x,start_y)]
-  distance = [[-1]*max_x for _ in range(max_y)]
-  distance[start_y][start_y] = 0
-  
-  # -----
-  values :list = []
-
-  while len(que) > 0:
-
-    #print(que)
+    directions = ((0, 1), (0, -1), (1, 0), (-1, 0))
+    que = [(start_y, start_x)]
+    distance = [[-1] * max_x for _ in range(max_y)]
     
-    (y,x) = que.pop(0)
+    # スタート地点も1マス目としてカウント
+    distance[start_y][start_x] = 1
 
-    #print("distance",distance)
-    #print("pop",(y,x))
+    while len(que) > 0:
+        (y, x) = que.pop(0)
 
-    for dx,dy in directions:
-      x_dx = x + dx
-      y_dy = y + dy
-      if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
-        if distance[y_dy][x_dx] == -1:
-          
-          #print("(y_dy,x_dx)",(y_dy,x_dx))
-          
-          (true,values) = solver(matrix,distance,x,y,x_dx,y_dy,values)
-          if true:
-            distance[y_dy][x_dx] = distance[y][x] + 1
-            que.append((y_dy,x_dx))
-          else:
-            continue
-        else:
-          continue
-      else:
-        continue
+        for dx, dy in directions:
+            x_dx = x + dx
+            y_dy = y + dy
+            if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
+                if distance[y_dy][x_dx] == -1:
+                    if solver(matrix, distance, x, y, x_dx, y_dy):
+                        distance[y_dy][x_dx] = distance[y][x] + 1
+                        que.append((y_dy, x_dx))
 
-  #print("distance",distance)
-  
-  return distance[goal_y][goal_x]
+    return distance[goal_y][goal_x]
 
 #-------------------------------------------------------
-def solver(matrix,distance,x,y,x_dx,y_dy,values :list) -> tuple:
+def solver(matrix: list,
+           distance: list,
+           x: int,
+           y: int,
+           x_dx: int,
+           y_dy: int) -> tuple:
+
   pass
 
 
@@ -59,6 +49,6 @@ gy,gx = map(int, input().split())
 
 A = list(list(input().strip()) for i in range(R))
 
-answer = bfs(A,sx-1,sy-1,gx-1,gy-1,C,R)
+answer = dfs(A,sx-1,sy-1,gx-1,gy-1,C,R)
 
 print(answer)

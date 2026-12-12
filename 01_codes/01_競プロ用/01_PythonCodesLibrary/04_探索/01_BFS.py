@@ -1,40 +1,49 @@
 # ----------------------------------------------------------------
-def bfs(matrix, start_x, start_y, goal_x, goal_y, max_x, max_y, solver) -> int:
-    directions = ((0, 1), (0, -1), (1, 0), (-1, 0))
-    que = [(start_y, start_x)]
-    distance = [[-1] * max_x for _ in range(max_y)]
-    
-    # スタート地点も1マス目としてカウント
-    distance[start_y][start_x] = 1
+def bfs(matrix: list,
+        start_x: int,
+        start_y: int,
+        goal_x: int,
+        goal_y: int,
+        max_x: int,
+        max_y: int,
+        solver) -> int:
 
-    while len(que) > 0:
-        (y, x) = que.pop(0)
+  directions = ((0, 1), (0, -1), (1, 0), (-1, 0))
+  que = [(start_y, start_x)]
+  distance = [[-1] * max_x for _ in range(max_y)]
+  
+  # スタート地点も1マス目としてカウント
+  distance[start_y][start_x] = 1
 
-        for dx, dy in directions:
-            x_dx = x + dx
-            y_dy = y + dy
-            if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
-                if distance[y_dy][x_dx] == -1:
-                    if solver(matrix, distance, x, y, x_dx, y_dy):
-                        distance[y_dy][x_dx] = distance[y][x] + 1
-                        que.append((y_dy, x_dx))
+  while len(que) > 0:
+    (y, x) = que.pop(0)
 
-    return distance[goal_y][goal_x]
+    for dx, dy in directions:
+      x_dx = x + dx
+      y_dy = y + dy
+      if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
+        if distance[y_dy][x_dx] == -1:
+          if solver(matrix, distance, x, y, x_dx, y_dy):
+            distance[y_dy][x_dx] = distance[y][x] + 1
+            que.append((y_dy, x_dx))
+
+  print(distance)
+  
+  return distance[goal_y][goal_x]
 
 #-------------------------------------------------------
-def solver(matrix,distance,x,y,x_dx,y_dy,values :list) -> tuple:
+def solver(matrix: list,
+           distance: int,
+           x: int,
+           y: int,
+           x_dx: int,
+           y_dy: int) -> bool:
+    
   pass
 
-
 #------------------------------------------------------- 
-R,C = map(int, input().split())
+N = int(input())
+A = [list(map(int, input().split())) for _ in range(N)]
 
-sy,sx = map(int, input().split())
-
-gy,gx = map(int, input().split())
-
-A = list(list(input().strip()) for i in range(R))
-
-answer = bfs(A,sx-1,sy-1,gx-1,gy-1,C,R)
-
+answer = bfs(A, 0, 0, N - 1, N - 1, N, N, solver)
 print(answer)
