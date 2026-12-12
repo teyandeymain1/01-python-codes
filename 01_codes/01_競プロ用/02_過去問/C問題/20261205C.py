@@ -1,71 +1,49 @@
 # ----------------------------------------------------------------
-def bfs(matrix,start_x,start_y,goal_x,goal_y,max_x,max_y) -> int: 
-
-  # ------
-  hardness = matrix[start_y][start_x]
-  # ------
-
-  directions = ((0,1),(0,-1),(1,0),(-1,0))
-  que = [(start_x,start_y)]
-  checkpoints = [[-1]*max_x for _ in range(max_y)]
-  checkpoints[start_y][start_y] = 1
-  values :list = [hardness]
-
-  while len(que) > 0:
-
-    #print(que)
+def bfs(matrix, start_x, start_y, goal_x, goal_y, max_x, max_y, solver) -> int:
+    directions = ((0, 1), (0, -1), (1, 0), (-1, 0))
+    que = [(start_y, start_x)]
+    distance = [[-1] * max_x for _ in range(max_y)]
     
-    (y,x) = que.pop(0)
+    # スタート地点も1マス目としてカウント
+    distance[start_y][start_x] = 1
 
-    #print("checkpoints",checkpoints)
-    #print("pop",(y,x))
+    while len(que) > 0:
+        (y, x) = que.pop(0)
 
-    for dx,dy in directions:
-      x_dx = x + dx
-      y_dy = y + dy
-      if 0 <= y_dy <= max_y - 1 and 0 <= x_dx <= max_x - 1:
-        if checkpoints[y_dy][x_dx] == -1:
-          
-          #print("(y_dy,x_dx)",(y_dy,x_dx))
-          
-          (true,values) = solver(matrix,checkpoints,x,y,x_dx,y_dy,values)
-          if true:
-            checkpoints[y_dy][x_dx] = checkpoints[y][x] + 1
-            que.append((y_dy,x_dx))
-          else:
-            continue
-        else:
-          continue
-      else:
-        continue
+        for dx, dy in directions:
+            x_dx = x + dx
+            y_dy = y + dy
+            if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
+                if distance[y_dy][x_dx] == -1:
+                    if solver(matrix, distance, x, y, x_dx, y_dy):
+                        distance[y_dy][x_dx] = distance[y][x] + 1
+                        que.append((y_dy, x_dx))
 
-  print("checkpoints",checkpoints)
-  
-  return checkpoints[goal_y][goal_x]
+    return distance[goal_y][goal_x]
 
 #-------------------------------------------------------
-def solver(matrix,checkpoints,x,y,x_dx,y_dy,values :list) -> tuple:
-  [hardness] = values
-  checkpoint = checkpoints[y][x] + 1
-  # print("square",checkpoints[y][x] + 1,"before_hardness",hardness,"now_hardness",matrix[y_dy][x_dx])
-  if checkpoint%2 == 0:
-    if matrix[y_dy][x_dx] < hardness:
-      hardness = matrix[y_dy][x_dx]
-      return (True, [hardness])
+def solver(matrix, distance, x, y, x_dx, y_dy) -> bool:
+    # 次に食べるマスが何個目か（1-indexed）
+    next_step = distance[y][x] + 1
+    current_val = matrix[y][x]
+    next_val = matrix[y_dy][x_dx]
+
+    # 偶数個目のマス：直前のマスより小さい（柔らかい）場合のみ移動可
+    if next_step % 2 == 0:
+        return next_val < current_val
+    # 奇数個目のマス：直前のマスより大きい（固い）場合のみ移動可
     else:
-      return (False, values)
-  else:
-    if matrix[y_dy][x_dx] > hardness:
-      hardness = matrix[y_dy][x_dx]
-      return (True, [hardness])
-    else:
-      return (False, values)
-# ---------------------------------------------------------
+        return next_val > current_val
 
-N = int(input())
+#------------------------------------------------------- 
+R,C = map(int, input().split())
 
-A = list(list(map(int,input().split())) for i in range(N))
+sy,sx = map(int, input().split())
 
-answer = bfs(A,0,0,N-1,N-1,N,N)
+gy,gx = map(int, input().split())
+
+A = list(list(input().strip()) for i in range(R))
+
+answer = bfs(A,sx-1,sy-1,gx-1,gy-1,C,R,solver)
 
 print(answer)
