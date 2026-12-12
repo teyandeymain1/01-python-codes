@@ -8,6 +8,16 @@ def bfs(xs: list,
         y_max: int,
         solver) -> int:
 
+  def adjacency_list(xs,distance,x,y):
+    for (dx,dy) in ((0,1),(0,-1),(1,0),(-1,0)):
+      x_dx = x + dx
+      y_dy = y + dy
+      if(0 <= x_dx <= x_max - 1
+         and 0 <= y_dy <= y_max - 1
+         and solver(xs,distance,x,y,x_dx,y_dy)):
+        yield (y_dy,x_dx)
+      else: pass  
+
   visited = [["initial"] * x_max for _ in range(y_max)]
   distance = [[-1] * x_max for _ in range(y_max)]
   parent = [[None] * x_max for _ in range(y_max)]
@@ -25,30 +35,24 @@ def bfs(xs: list,
     (y,x) = que.pop(0)
 
     #print("distance",distance)
-    #print("pop",(y,x))
+    #print("pop",(y,x))       
+    
+    for (y_dy,x_dx) in adjacency_list(xs,distance,x,y):
 
-    for (dx,dy) in ((0,1),(0,-1),(1,0),(-1,0)):
-      x_dx = x + dx
-      y_dy = y + dy
-      if(0 <= x_dx <= x_max - 1
-         and 0 <= y_dy <= y_max - 1
-         and visited[y_dy][x_dx] == "initial"
-         and solver(xs, distance, x, y, x_dx, y_dy)):       
-        
-        #print("(y_dy,x_dx)",(y_dy,x_dx))
-        
+      #print("(y_dy,x_dx)",(y_dy,x_dx))
+      
+      if visited[y_dy][x_dx] == "initial":
         visited[y_dy][x_dx] = "found"
         distance[y_dy][x_dx] = distance[y][x] + 1
         parent[y_dy][x_dx] = (y, x)
-        que.append((y_dy, x_dx))   
+        que.append((y_dy, x_dx))
       else: pass
-    
+
     visited[y][x] = "completed"
   
   #print("result",distance)
   
   return distance[y_goal][x_goal]#,parent
-
 
 #-------------------------------------------------------
 def solver(M: list,
