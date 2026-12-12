@@ -1,5 +1,5 @@
-import sys
 #----------(str)内包表記による行列作成(str)-------------------
+import sys
 def matrix(max_y):
     #y:縦(列)  
     readline = sys.stdin.readline
@@ -7,8 +7,8 @@ def matrix(max_y):
                                                                         #空欄があるときは .split() をつける
 #=====================================================
 
-
 #----------(int)内包表記による行列作成(int)-------------------
+import sys
 def matrix(max_y):
     #y:縦(列)  
     readline = sys.stdin.readline
