@@ -10,7 +10,10 @@ def bfs(xs: list,
 
   directions = ((0, 1), (0, -1), (1, 0), (-1, 0))
   que = [(y_start, x_start)]
+  visited = [["initial"] * x_max for _ in range(y_max)]
   distance = [[-1] * x_max for _ in range(y_max)]
+
+  visited[y_start][x_start] = "found"
   
   # スタート地点も1マス目としてカウント
   distance[y_start][x_start] = 1
@@ -27,22 +30,26 @@ def bfs(xs: list,
     for dx, dy in directions:
       x_dx = x + dx
       y_dy = y + dy
-      if 0 <= x_dx <= x_max - 1 and 0 <= y_dy <= y_max - 1:
-        if distance[y_dy][x_dx] == -1:
-
-          #print("(y_dy,x_dx)",(y_dy,x_dx))
-
-          if solver(xs, distance, x, y, x_dx, y_dy):
-            distance[y_dy][x_dx] = distance[y][x] + 1
-            que.append((y_dy, x_dx))
-
+      if(0 <= x_dx <= x_max - 1
+         and 0 <= y_dy <= y_max - 1
+         and visited[y_dy][x_dx] == "initial"
+         and solver(xs, distance, x, y, x_dx, y_dy)):       
+        #print("(y_dy,x_dx)",(y_dy,x_dx))
+        
+        visited[y_dy][x_dx] = "found"
+        distance[y_dy][x_dx] = distance[y][x] + 1
+        que.append((y_dy, x_dx))
+      
+      else: pass
+    
+    visited[y][x] = "completed"
   #print("result",distance)
   
   return distance[y_goal][x_goal]
 
 #-------------------------------------------------------
 def solver(xs: list,
-           distance: int,
+           distance: list[list[int]],
            x: int,
            y: int,
            x_dx: int,
