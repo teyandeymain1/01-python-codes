@@ -8,7 +8,6 @@ def bfs(xs: list,
         y_max: int,
         solver) -> int:
 
-  directions = ((0,1), (0,-1), (1,0), (-1,0))
   visited = [["initial"] * x_max for _ in range(y_max)]
   distance = [[-1] * x_max for _ in range(y_max)]
   parent = [[None] * x_max for _ in range(y_max)]
@@ -28,7 +27,7 @@ def bfs(xs: list,
     #print("distance",distance)
     #print("pop",(y,x))
 
-    for (dx,dy) in directions:
+    for (dx,dy) in ((0,1),(0,-1),(1,0),(-1,0)):
       x_dx = x + dx
       y_dy = y + dy
       if(0 <= x_dx <= x_max - 1
@@ -48,7 +47,7 @@ def bfs(xs: list,
   
   #print("result",distance)
   
-  return distance[y_goal][x_goal] #,parent
+  return distance[y_goal][x_goal]#,parent
 
 
 #-------------------------------------------------------
