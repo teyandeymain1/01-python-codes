@@ -16,18 +16,27 @@ def bfs(M: list,
   distance[start_y][start_x] = 1
 
   while len(que) > 0:
+
+    #print(que)
+
     (y, x) = que.pop(0)
+
+    #print("distance",distance)
+    #print("pop",(y,x))
 
     for dx, dy in directions:
       x_dx = x + dx
       y_dy = y + dy
       if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
         if distance[y_dy][x_dx] == -1:
+
+          #print("(y_dy,x_dx)",(y_dy,x_dx))
+
           if solver(M, distance, x, y, x_dx, y_dy):
             distance[y_dy][x_dx] = distance[y][x] + 1
             que.append((y_dy, x_dx))
 
-  print(distance)
+  #print("result",distance)
   
   return distance[goal_y][goal_x]
 
