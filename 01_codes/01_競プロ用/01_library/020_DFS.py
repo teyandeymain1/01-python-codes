@@ -52,7 +52,7 @@ def matrix(max_y):
                                                                         #空欄があるときは .split() をつける
 #=====================================================
 
-max_y,max_x = map(int, input())
+max_y,max_x = map(int, input().split())
 
 start_y,start_x = 0,0
 

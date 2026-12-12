@@ -61,11 +61,11 @@ def matrix(max_y):
                                                                         #空欄があるときは .split() をつける
 #=====================================================
 
-max_y,max_x = map(int, input())
+max_y,max_x = map(int, input().split())
 
-start_y,start_x = map(int, input())
+start_y,start_x = map(int, input().split())
 
-goal_y,goal_x = map(int, input())
+goal_y,goal_x = map(int, input().split())
 
 xs = matrix(max_y)
 
