@@ -1,5 +1,5 @@
 # ----------------------------------------------------------------
-def bfs(matrix: list,
+def bfs(M: list,
         start_x: int,
         start_y: int,
         goal_x: int,
@@ -23,7 +23,7 @@ def bfs(matrix: list,
       y_dy = y + dy
       if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
         if distance[y_dy][x_dx] == -1:
-          if solver(matrix, distance, x, y, x_dx, y_dy):
+          if solver(M, distance, x, y, x_dx, y_dy):
             distance[y_dy][x_dx] = distance[y][x] + 1
             que.append((y_dy, x_dx))
 
@@ -32,7 +32,7 @@ def bfs(matrix: list,
   return distance[goal_y][goal_x]
 
 #-------------------------------------------------------
-def solver(matrix: list,
+def solver(M: list,
            distance: int,
            x: int,
            y: int,
@@ -52,20 +52,16 @@ def matrix(max_y):
                                                                         #空欄があるときは .split() をつける
 #=====================================================
 
-N = int(input())
 
-max_y,max_x = N,N
+max_y,max_x = map(int, input())
 
-start_y,start_x = 0,0
+start_y,start_x = map(int, input())
 
-goal_y,goal_x = N-1,N-1
+goal_y,goal_x = map(int, input())
 
-m = matrix(max_y)
+M = matrix(max_y)
 
-print()
-
-"""
-answer = bfs(matrix,
+answer = bfs(M,
              start_x,
              start_y,
              goal_x,
@@ -75,4 +71,3 @@ answer = bfs(matrix,
              solver) 
 
 print(answer)
-"""

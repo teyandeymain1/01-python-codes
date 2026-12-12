@@ -1,5 +1,5 @@
 # ----------------------------------------------------------------
-def dfs(matrix: list,
+def dfs(M: list,
         start_x: int,
         start_y: int,
         goal_x: int,
@@ -23,7 +23,7 @@ def dfs(matrix: list,
       y_dy = y + dy
       if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
         if distance[y_dy][x_dx] == -1:
-          if solver(matrix, distance, x, y, x_dx, y_dy):
+          if solver(M, distance, x, y, x_dx, y_dy):
             distance[y_dy][x_dx] = distance[y][x] + 1
             que.append((y_dy, x_dx))
 
@@ -32,7 +32,7 @@ def dfs(matrix: list,
   return distance[goal_y][goal_x]
 
 #-------------------------------------------------------
-def solver(matrix: list,
+def solver(M: list,
            distance: int,
            x: int,
            y: int,
@@ -43,15 +43,25 @@ def solver(matrix: list,
 
 #------------------------------------------------------- 
 
+#----------(str)内包表記による行列作成(str)-------------------
+import sys
+def matrix(max_y):
+    #y:縦(列)  
+    readline = sys.stdin.readline
+    return list(list(map(str, readline().replace('\n','').replace('\r',''))) for _ in [None]*max_y)
+                                                                        #空欄があるときは .split() をつける
+#=====================================================
+
+
 max_y,max_x = map(int, input())
 
 start_y,start_x = map(int, input())
 
 goal_y,goal_x = map(int, input())
 
-matrix = [list(map(int, input().split())) for _ in range(N)]
+M = matrix(max_y)
 
-answer = dfs(matrix,
+answer = dfs(M,
              start_x,
              start_y,
              goal_x,
