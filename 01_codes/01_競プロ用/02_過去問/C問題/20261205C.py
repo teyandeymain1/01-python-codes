@@ -43,14 +43,28 @@ def solver(matrix: list,
 
 #------------------------------------------------------- 
 
-max_y,max_x = map(int, input())
+#----------(str)内包表記による行列作成(str)-------------------
+import sys
+def matrix(max_y):
+    #y:縦(列)  
+    readline = sys.stdin.readline
+    return list(list(map(str, readline().replace('\n','').replace('\r',''))) for _ in [None]*max_y)
+                                                                        #空欄があるときは .split() をつける
+#=====================================================
 
-start_y,start_x = map(int, input())
+N = int(input())
 
-goal_y,goal_x = map(int, input())
+max_y,max_x = N,N
 
-matrix = [list(map(int, input().split())) for _ in range(N)]
+start_y,start_x = 0,0
 
+goal_y,goal_x = N-1,N-1
+
+m = matrix(max_y)
+
+print()
+
+"""
 answer = bfs(matrix,
              start_x,
              start_y,
@@ -61,3 +75,4 @@ answer = bfs(matrix,
              solver) 
 
 print(answer)
+"""
