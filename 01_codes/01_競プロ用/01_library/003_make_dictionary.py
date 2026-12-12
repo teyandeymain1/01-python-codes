@@ -1,6 +1,6 @@
 import sys
 #------------------------(str)辞書の作成(str)--------------------------------
-def mk_dict(num):
+def dictionary(num):
     #変数定義
     readline = sys.stdin.readline
     #入力の読み込み
@@ -14,7 +14,7 @@ def mk_dict(num):
 
 import sys
 #------------------------(int)辞書の作成(int)--------------------------------
-def mk_dict(num):
+def dictionary(num):
     #変数定義
     readline = sys.stdin.readline
     #入力の読み込み
@@ -25,8 +25,8 @@ def mk_dict(num):
     return dict((rowList[0], rowList[1]) for rowList in _tuple) #rowList[0]とrowList[1]を交換するとkeyとvalueが逆転する
 #=====================================================
 
-readline = sys.stdin.readline
-n, = map(int, readline().replace('\n','').replace('\r','').split())
-    #引数が一つの時はここに , を入れること                          #空欄がないときは .split() を消す
-xDict = mk_dict(n)
+n = int(input())
+
+xDict = dictionary(n)
+
 print(xDict)

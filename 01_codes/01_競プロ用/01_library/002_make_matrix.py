@@ -16,9 +16,7 @@ def matrix(max_y):
                                                                         #空欄があるときは .split() をつける
 #=====================================================
 
-readline = sys.stdin.readline
 max_y = int(input)
-#引数が一つの時はここに , を入れること                      #空欄がないときは .split() を消す
 
 xs = matrix(max_y)
 
