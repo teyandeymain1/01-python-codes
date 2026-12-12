@@ -1,5 +1,5 @@
-import sys
 #------------------------(str)辞書の作成(str)--------------------------------
+import sys
 def dictionary(num):
     #変数定義
     readline = sys.stdin.readline
@@ -11,9 +11,8 @@ def dictionary(num):
     return dict((rowList[0], rowList[1]) for rowList in _tuple) #rowList[0]とrowList[1]を交換するとkeyとvalueが逆転する
 #=====================================================
 
-
-import sys
 #------------------------(int)辞書の作成(int)--------------------------------
+import sys
 def dictionary(num):
     #変数定義
     readline = sys.stdin.readline
