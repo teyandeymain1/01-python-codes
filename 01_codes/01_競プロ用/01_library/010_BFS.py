@@ -1,19 +1,19 @@
 # ----------------------------------------------------------------
 def bfs(xs: list,
-        start_x: int,
-        start_y: int,
-        goal_x: int,
-        goal_y: int,
-        max_x: int,
-        max_y: int,
+        x_start: int,
+        y_start: int,
+        x_goal: int,
+        y_goal: int,
+        x_max: int,
+        y_max: int,
         solver) -> int:
 
   directions = ((0, 1), (0, -1), (1, 0), (-1, 0))
-  que = [(start_y, start_x)]
-  distance = [[-1] * max_x for _ in range(max_y)]
+  que = [(y_start, x_start)]
+  distance = [[-1] * x_max for _ in range(y_max)]
   
   # スタート地点も1マス目としてカウント
-  distance[start_y][start_x] = 1
+  distance[y_start][x_start] = 1
 
   while len(que) > 0:
 
@@ -27,7 +27,7 @@ def bfs(xs: list,
     for dx, dy in directions:
       x_dx = x + dx
       y_dy = y + dy
-      if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
+      if 0 <= x_dx <= x_max - 1 and 0 <= y_dy <= y_max - 1:
         if distance[y_dy][x_dx] == -1:
 
           #print("(y_dy,x_dx)",(y_dy,x_dx))
@@ -38,7 +38,7 @@ def bfs(xs: list,
 
   #print("result",distance)
   
-  return distance[goal_y][goal_x]
+  return distance[y_goal][x_goal]
 
 #-------------------------------------------------------
 def solver(xs: list,
@@ -54,30 +54,30 @@ def solver(xs: list,
 
 #----------(str)内包表記による行列作成(str)-------------------
 import sys
-def matrix(max_y):
+def matrix(y_max):
     #y:縦(列)  
     readline = sys.stdin.readline
-    return list(list(map(str, readline().replace('\n','').replace('\r',''))) for _ in [None]*max_y)
+    return list(list(map(str, readline().replace('\n','').replace('\r',''))) for _ in [None]*y_max)
                                                                         #空欄があるときは .split() をつける
 #=====================================================
 
-max_y,max_x = map(int, input().split())
+y_max,x_max = map(int, input().split())
 
-start_y,start_x = map(int, input().split())
+y_start,x_start = map(int, input().split())
 
-goal_y,goal_x = map(int, input().split())
+y_goal,x_goal = map(int, input().split())
 
-xs = matrix(max_y)
+xs = matrix(y_max)
 
 #print(xs)
 
 answer = bfs(xs,
-             start_x,
-             start_y,
-             goal_x,
-             goal_y,
-             max_x,
-             max_y,
+             x_start,
+             y_start,
+             x_goal,
+             y_goal,
+             x_max,
+             y_max,
              solver) 
 
 print(answer)
