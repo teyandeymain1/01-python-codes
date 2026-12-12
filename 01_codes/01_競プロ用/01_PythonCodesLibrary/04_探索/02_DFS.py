@@ -7,8 +7,8 @@ def bfs(matrix,start_x,start_y,goal_x,goal_y,max_x,max_y) -> int:
 
   directions = ((0,1),(0,-1),(1,0),(-1,0))
   que = [(start_x,start_y)]
-  checkpoints = [[-1]*max_x for _ in range(max_y)]
-  checkpoints[start_y][start_y] = 0
+  distance = [[-1]*max_x for _ in range(max_y)]
+  distance[start_y][start_y] = 0
   
   # -----
   values :list = []
@@ -19,20 +19,20 @@ def bfs(matrix,start_x,start_y,goal_x,goal_y,max_x,max_y) -> int:
     
     (y,x) = que.pop(0)
 
-    #print("checkpoints",checkpoints)
+    #print("distance",distance)
     #print("pop",(y,x))
 
     for dx,dy in directions:
       x_dx = x + dx
       y_dy = y + dy
       if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
-        if checkpoints[y_dy][x_dx] == -1:
+        if distance[y_dy][x_dx] == -1:
           
           #print("(y_dy,x_dx)",(y_dy,x_dx))
           
-          (true,values) = solver(matrix,checkpoints,x,y,x_dx,y_dy,values)
+          (true,values) = solver(matrix,distance,x,y,x_dx,y_dy,values)
           if true:
-            checkpoints[y_dy][x_dx] = checkpoints[y][x] + 1
+            distance[y_dy][x_dx] = distance[y][x] + 1
             que.append((y_dy,x_dx))
           else:
             continue
@@ -41,12 +41,12 @@ def bfs(matrix,start_x,start_y,goal_x,goal_y,max_x,max_y) -> int:
       else:
         continue
 
-  #print("checkpoints",checkpoints)
+  #print("distance",distance)
   
-  return checkpoints[goal_y][goal_x]
+  return distance[goal_y][goal_x]
 
 #-------------------------------------------------------
-def solver(matrix,checkpoints,x,y,x_dx,y_dy,values :list) -> tuple:
+def solver(matrix,distance,x,y,x_dx,y_dy,values :list) -> tuple:
   pass
 
 
