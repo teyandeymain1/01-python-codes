@@ -3,7 +3,7 @@ import sys
 def matrix(max_y):
     #y:縦(列)  
     readline = sys.stdin.readline
-    return list(list(map(str, readline().replace('\n','').replace('\r',''))) for _ in [None]*y)
+    return list(list(map(str, readline().replace('\n','').replace('\r',''))) for _ in [None]*max_y)
                                                                         #空欄があるときは .split() をつける
 #=====================================================
 
@@ -12,7 +12,7 @@ def matrix(max_y):
 def matrix(max_y):
     #y:縦(列)  
     readline = sys.stdin.readline
-    return list(list(map(int, readline().replace('\n','').replace('\r','').split())) for _ in [None]*y)
+    return list(list(map(int, readline().replace('\n','').replace('\r','').split())) for _ in [None]*max_y)
                                                                         #空欄があるときは .split() をつける
 #=====================================================
 
