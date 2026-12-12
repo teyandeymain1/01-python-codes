@@ -42,8 +42,22 @@ def solver(matrix: list,
   pass
 
 #------------------------------------------------------- 
-N = int(input())
-A = [list(map(int, input().split())) for _ in range(N)]
 
-answer = bfs(A, 0, 0, N - 1, N - 1, N, N, solver)
+max_y,max_x = map(int, input())
+
+start_y,start_x = map(int, input())
+
+goal_y,goal_x = map(int, input())
+
+matrix = [list(map(int, input().split())) for _ in range(N)]
+
+answer = bfs(matrix,
+             start_x,
+             start_y,
+             goal_x,
+             goal_y,
+             max_x,
+             max_y,
+             solver) 
+
 print(answer)

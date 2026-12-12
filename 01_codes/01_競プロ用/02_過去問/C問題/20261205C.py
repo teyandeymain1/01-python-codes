@@ -39,17 +39,7 @@ def solver(matrix: list,
            x_dx: int,
            y_dy: int) -> bool:
     
-  # 次に食べるマスが何個目か（1-indexed）
-  next_step = distance[y][x] + 1
-  current_val = matrix[y][x]
-  next_val = matrix[y_dy][x_dx]
-
-  # 偶数個目のマス：直前のマスより小さい（柔らかい）場合のみ移動可
-  if next_step % 2 == 0:
-      return next_val < current_val
-  # 奇数個目のマス：直前のマスより大きい（固い）場合のみ移動可
-  else:
-      return next_val > current_val
+  pass
 
 #------------------------------------------------------- 
 N = int(input())

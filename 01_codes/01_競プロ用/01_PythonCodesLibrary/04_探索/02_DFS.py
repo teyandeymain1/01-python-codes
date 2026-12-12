@@ -8,47 +8,56 @@ def dfs(matrix: list,
         max_y: int,
         solver) -> int:
 
-    directions = ((0, 1), (0, -1), (1, 0), (-1, 0))
-    que = [(start_y, start_x)]
-    distance = [[-1] * max_x for _ in range(max_y)]
-    
-    # スタート地点も1マス目としてカウント
-    distance[start_y][start_x] = 1
+  directions = ((0, 1), (0, -1), (1, 0), (-1, 0))
+  que = [(start_y, start_x)]
+  distance = [[-1] * max_x for _ in range(max_y)]
+  
+  # スタート地点も1マス目としてカウント
+  distance[start_y][start_x] = 1
 
-    while len(que) > 0:
-        (y, x) = que.pop(0)
+  while len(que) > 0:
+    (y, x) = que.pop(0)
 
-        for dx, dy in directions:
-            x_dx = x + dx
-            y_dy = y + dy
-            if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
-                if distance[y_dy][x_dx] == -1:
-                    if solver(matrix, distance, x, y, x_dx, y_dy):
-                        distance[y_dy][x_dx] = distance[y][x] + 1
-                        que.append((y_dy, x_dx))
+    for dx, dy in directions:
+      x_dx = x + dx
+      y_dy = y + dy
+      if 0 <= x_dx <= max_x - 1 and 0 <= y_dy <= max_y - 1:
+        if distance[y_dy][x_dx] == -1:
+          if solver(matrix, distance, x, y, x_dx, y_dy):
+            distance[y_dy][x_dx] = distance[y][x] + 1
+            que.append((y_dy, x_dx))
 
-    return distance[goal_y][goal_x]
+  print(distance)
+  
+  return distance[goal_y][goal_x]
 
 #-------------------------------------------------------
 def solver(matrix: list,
-           distance: list,
+           distance: int,
            x: int,
            y: int,
            x_dx: int,
-           y_dy: int) -> tuple:
-
+           y_dy: int) -> bool:
+    
   pass
 
-
 #------------------------------------------------------- 
-R,C = map(int, input().split())
 
-sy,sx = map(int, input().split())
+max_y,max_x = map(int, input())
 
-gy,gx = map(int, input().split())
+start_y,start_x = map(int, input())
 
-A = list(list(input().strip()) for i in range(R))
+goal_y,goal_x = map(int, input())
 
-answer = dfs(A,sx-1,sy-1,gx-1,gy-1,C,R)
+matrix = [list(map(int, input().split())) for _ in range(N)]
+
+answer = dfs(matrix,
+             start_x,
+             start_y,
+             goal_x,
+             goal_y,
+             max_x,
+             max_y,
+             solver) 
 
 print(answer)
