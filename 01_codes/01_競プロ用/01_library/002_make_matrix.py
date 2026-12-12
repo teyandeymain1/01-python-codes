@@ -16,7 +16,7 @@ def matrix(max_y):
                                                                         #空欄があるときは .split() をつける
 #=====================================================
 
-max_y = int(input)
+max_y = int(input())
 
 xs = matrix(max_y)
 
