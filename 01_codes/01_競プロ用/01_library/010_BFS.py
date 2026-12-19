@@ -18,10 +18,10 @@ def bfs(xs: list,
         yield (y_dy,x_dx)
       else: pass  
 
-  visited = [["initial"] * x_max for _ in range(y_max)]
+  color = [["WHITE"] * x_max for _ in range(y_max)]
   distance = [[-1] * x_max for _ in range(y_max)]
-  parent = [[None] * x_max for _ in range(y_max)]
-  visited[y_start][x_start] = "found"
+  pi = [[None] * x_max for _ in range(y_max)]
+  color[y_start][x_start] = "GRAY"
 
   # スタート地点も1マス目としてカウント
   distance[y_start][x_start] = 1  
@@ -41,18 +41,18 @@ def bfs(xs: list,
 
       #print("(y_dy,x_dx)",(y_dy,x_dx))
       
-      if visited[y_dy][x_dx] == "initial":
-        visited[y_dy][x_dx] = "found"
+      if color[y_dy][x_dx] == "WHITE":
+        color[y_dy][x_dx] = "GRAY"
         distance[y_dy][x_dx] = distance[y][x] + 1
-        parent[y_dy][x_dx] = (y, x)
+        pi[y_dy][x_dx] = (y, x)
         que.append((y_dy, x_dx))
       else: pass
 
-    visited[y][x] = "completed"
+    color[y][x] = "BLACK"
   
   #print("result",distance)
   
-  return distance[y_goal][x_goal],parent
+  return distance[y_goal][x_goal],pi
 
 #-------------------------------------------------------
 def solver(xs: list,
@@ -85,7 +85,7 @@ xs = matrix(y_max)
 
 #print(xs)
 
-answer,parent = bfs(xs,
+answer,pi = bfs(xs,
                     x_start,
                     y_start,
                     x_goal,
