@@ -7,8 +7,17 @@ def dfs(xs: list,
         x_max: int,
         y_max: int,
         solver) -> int:
-
-  directions = ((0, 1), (0, -1), (1, 0), (-1, 0))
+  
+  def adjacency_list(xs,distance,x,y):
+    for (dx,dy) in ((0,1),(0,-1),(1,0),(-1,0)):
+      x_dx = x + dx
+      y_dy = y + dy
+      if(0 <= x_dx <= x_max - 1
+         and 0 <= y_dy <= y_max - 1
+         and solver(xs,distance,x,y,x_dx,y_dy)):
+        yield (y_dy,x_dx)
+      else: pass  
+  
   que = [(y_start, x_start)]
   distance = [[-1] * x_max for _ in range(y_max)]
   
@@ -18,14 +27,9 @@ def dfs(xs: list,
   while len(que) > 0:
     (y, x) = que.pop()
 
-    for dx, dy in directions:
-      x_dx = x + dx
-      y_dy = y + dy
-      if 0 <= x_dx <= x_max - 1 and 0 <= y_dy <= y_max - 1:
-        if distance[y_dy][x_dx] == -1:
-          if solver(xs, distance, x, y, x_dx, y_dy):
-            distance[y_dy][x_dx] = distance[y][x] + 1
-            que.append((y_dy, x_dx))
+    for (y_dy,x_dx) in adjacency_list(xs,distance,x,y):
+      distance[y_dy][x_dx] = distance[y][x] + 1
+      que.append((y_dy, x_dx))
 
   print(distance)
   
