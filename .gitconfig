@@ -7,4 +7,4 @@
 	name = teyandeymain1
 	email = teyandey419@gmail.com
 [credential]
-	helper = "!f() { /home/python_with_docker/.vscode-server/bin/c1c08d4bc39acf595a956a93846b9cd257d466af/node /tmp/vscode-remote-containers-05a15591-eb2b-456d-8d7e-48a679e7f357.js git-credential-helper $*; }; f"
+	helper = "!f() { /home/python_with_docker/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node /tmp/vscode-remote-containers-3e1305f7-b9d5-40d6-b879-3a42b6c6a483.js git-credential-helper $*; }; f"
