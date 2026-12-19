@@ -1,20 +1,20 @@
 # ----------------------------------------------------------------
 def bfs(xs: list,
+        x_max: int,
+        y_max: int,
         x_start: int,
         y_start: int,
         x_goal: int,
         y_goal: int,
-        x_max: int,
-        y_max: int,
         solver) -> int:
 
-  def adjacency_list(xs,distance,x,y):
+  def adj(xs,x,y):
     for (dx,dy) in ((0,1),(0,-1),(1,0),(-1,0)):
       x_dx = x + dx
       y_dy = y + dy
       if(0 <= x_dx <= x_max - 1
          and 0 <= y_dy <= y_max - 1
-         and solver(xs,distance,x,y,x_dx,y_dy)):
+         and solver(xs,x,y,x_dx,y_dy)):
         yield (y_dy,x_dx)
       else: pass  
 
@@ -37,7 +37,7 @@ def bfs(xs: list,
     #print("distance",distance)
     #print("pop",(y,x))       
     
-    for (y_dy,x_dx) in adjacency_list(xs,distance,x,y):
+    for (y_dy,x_dx) in adj(xs,distance,x,y):
 
       #print("(y_dy,x_dx)",(y_dy,x_dx))
       
@@ -86,12 +86,11 @@ xs = matrix(y_max)
 #print(xs)
 
 answer,pi = bfs(xs,
-                    x_start,
-                    y_start,
-                    x_goal,
-                    y_goal,
-                    x_max,
-                    y_max,
-                    solver) 
+                x_max,
+                y_max,
+                x_start,
+                y_start,
+                x_goal,
+                y_goal) 
 
 print(answer)
