@@ -18,10 +18,10 @@ def bfs(xs: list,
         yield (y_dy,x_dx)
       else: pass  
 
-  color = [["WHITE"] * x_max for _ in range(y_max)]
+  color = [["WHITE"] * x_max for _ in range(y_max)] # WHITE は未発見
   distance = [[-1] * x_max for _ in range(y_max)]
-  pi = [[None] * x_max for _ in range(y_max)]
-  color[y_start][x_start] = "GRAY"
+  pi = [[None] * x_max for _ in range(y_max)] # 頂点 v の親頂点の集合
+  color[y_start][x_start] = "GRAY" # GRAY は発見済みだが、隣接頂点の探索が未完了
 
   # スタート地点も1マス目としてカウント
   distance[y_start][x_start] = 1  
@@ -48,7 +48,7 @@ def bfs(xs: list,
         que.append((y_dy, x_dx))
       else: pass
 
-    color[y][x] = "BLACK"
+    color[y][x] = "BLACK" # BLACK は隣接頂点の探索がすべて完了
   
   #print("result",distance)
   
